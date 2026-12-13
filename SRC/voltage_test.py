@@ -30,7 +30,7 @@ try:
             set_pulse(us)
             print(f"PWM: {us} us")
         else:
-            print("Outside allowed range")
+            print("Outside range")
 
 except KeyboardInterrupt:
     pass

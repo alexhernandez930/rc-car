@@ -1,4 +1,3 @@
-
 import time
 import board
 import busio
@@ -16,7 +15,7 @@ def pulse(us):
 
 try:
     while True:
-        input("\nTurn OFF ESC, then press Enter: ")
+        input("\nTurn OFF ESC")
 
         freq = input("Frequency (50, 60, 75, 100) or q: ")
 
@@ -33,7 +32,7 @@ try:
         print(f"Frequency: {pca.frequency:.2f} Hz")
         print("Neutral: 1500 us")
 
-        input("Turn ON ESC, then press Enter: ")
+        input("Turn ON ESC")
         time.sleep(5)
 
         while True:
@@ -63,5 +62,5 @@ try:
 
 finally:
     pulse(NEUTRAL)
-    input("Turn OFF ESC before pressing Enter: ")
+    input("Turn OFF")
     pca.deinit()

@@ -17,7 +17,7 @@ def throttle(us):
 try:
     throttle(1500)
 
-    input("Turn ON ESC and press Enter: ")
+    input("Turn ON ESC")
     time.sleep(5)
 
     while True:
@@ -39,5 +39,5 @@ try:
 
 finally:
     throttle(1500)
-    input("Turn OFF ESC and press Enter: ")
+    input("Turn OFF ESC")
     pca.deinit()

@@ -22,7 +22,7 @@ def throttle(us):
 try:
     throttle(ARM)
 
-    input("Turn ON ESC and press Enter: ")
+    input("Turn ON ESC")
     time.sleep(3)
 
     throttle(NEUTRAL)
@@ -31,7 +31,7 @@ try:
     while True:
         print("\n1 - Forward")
         print("2 - Reverse")
-        print("3 - Test arming signal")
+        print("3 - Test arming")
         print("0 - Neutral")
         print("q - Quit")
 
@@ -60,5 +60,5 @@ try:
 
 finally:
     throttle(NEUTRAL)
-    input("Turn OFF ESC and press Enter: ")
+    input("Turn OFF ESC")
     pca.deinit()

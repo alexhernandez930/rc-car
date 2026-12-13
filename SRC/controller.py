@@ -1,44 +1,58 @@
 import pygame
+import time
 
 pygame.init()
 pygame.joystick.init()
 
 if pygame.joystick.get_count() == 0:
-    print("No joystick connected")
-    exit()
+    print("No controller connected")
+    pygame.quit()
+    raise SystemExit
 
 controller = pygame.joystick.Joystick(0)
 controller.init()
 
-print(f"Connected to: {controller.get_name()}")
+DEADZONE = 0.10
+
+print("Connected:", controller.get_name())
+print("Axes:", controller.get_numaxes())
+print("Buttons:", controller.get_numbuttons())
+print("Press CTRL+C to stop\n")
 
 try:
     while True:
         pygame.event.pump()
 
-        # Buttons
+        steering = controller.get_axis(0)
+        vertical = controller.get_axis(1)
+
+        r2 = controller.get_axis(5)
+        l2 = controller.get_axis(2)
+
+        corrected = steering
+
+        if abs(steering) < DEADZONE:
+            corrected = 0.0
+
+        buttons = []
+
         for i in range(controller.get_numbuttons()):
-            button = controller.get_button(i)
+            if controller.get_button(i):
+                buttons.append(i)
 
-            if button:
-                print(f"Button {i} pressed")
+        print(
+            f"Steering: {steering:+.3f} | "
+            f"Corrected: {corrected:+.3f} | "
+            f"Vertical: {vertical:+.3f} | "
+            f"R2: {r2:+.3f} | "
+            f"L2: {l2:+.3f} | "
+            f"Buttons: {buttons}"
+        )
 
-        # Axes
-        for i in range(controller.get_numaxes()):
-            axis = controller.get_axis(i)
-
-            # PS4 triggers usually rest at -1
-            if i == 2 or i == 5:
-                if axis > -0.90:
-                    print(f"Trigger Axis {i}: {axis:.2f}")
-
-            # Analog sticks normally rest near 0
-            else:
-                if abs(axis) > 0.10:
-                    print(f"Stick Axis {i}: {axis:.2f}")
-
-        pygame.time.wait(100)
+        time.sleep(0.25)
 
 except KeyboardInterrupt:
-    print("Exiting...")
+    print("\nController test finished")
+
+finally:
     pygame.quit()

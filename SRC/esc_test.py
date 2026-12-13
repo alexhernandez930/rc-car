@@ -1,9 +1,7 @@
-
 import time
 import board
 from adafruit_pca9685 import PCA9685
 
-# Initialize PCA9685
 i2c = board.I2C()
 pca = PCA9685(i2c, address=0x40)
 pca.frequency = 50
@@ -18,7 +16,6 @@ def set_esc(pulse_us):
 try:
     set_esc(NEUTRAL)
 
-    print("===== ESC NEUTRAL TEST =====")
     print("Channel: 1")
     print("Frequency: 50 Hz")
     print("PWM: 1500 us")

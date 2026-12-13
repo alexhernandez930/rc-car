@@ -1,9 +1,6 @@
+from pathlib import Path
 
-# RC Car Configuration
-
-# ==============================
 # Controller Axes
-# ==============================
 
 STEERING_AXIS = 0
 LEFT_STICK_Y = 1
@@ -16,14 +13,9 @@ RIGHT_STICK_Y = 4
 THROTTLE_AXIS = 5
 
 
-# ==============================
 # Controller Buttons
-# ==============================
 
 HORN_BUTTON = 0         # X
-STOP_BUTTON = 1         # Circle
-SPEED_MODE_BUTTON = 2   # Triangle
-CAMERA_BUTTON = 3       # Square
 
 L1_BUTTON = 4
 R1_BUTTON = 5
@@ -33,10 +25,11 @@ R2_BUTTON = 7
 DISARM_BUTTON = 8       # Share
 ARM_BUTTON = 9          # Options
 
+# Music: Press L1 and R1 together
+MUSIC_BUTTONS = (L1_BUTTON, R1_BUTTON)
 
-# ==============================
+
 # Joystick Calibration
-# ==============================
 
 DEADZONE = 0.20
 
@@ -44,9 +37,7 @@ STEERING_MIN = -1.00
 STEERING_MAX = 1.00
 
 
-# ==============================
 # Trigger Calibration
-# ==============================
 
 # R2 - Forward
 R2_MIN = -1.00
@@ -59,9 +50,7 @@ L2_MAX = 1.00
 TRIGGER_DEADZONE = 0.05
 
 
-# ==============================
 # Speed Settings
-# ==============================
 
 SLOW_SPEED = 0.30
 NORMAL_SPEED = 0.60
@@ -71,24 +60,37 @@ MAX_SPEED = SLOW_SPEED
 MAX_REVERSE_SPEED = 0.30
 
 
-# ==============================
 # Safety Settings
-# ==============================
 
 START_ARMED = False
 STOP_ON_DISCONNECT = True
 REQUIRE_NEUTRAL_TO_ARM = True
 
 
-# ==============================
 # System Settings
-# ==============================
 
-UPDATE_RATE = 50  # Updates per second
+UPDATE_RATE = 50
 
+PCA_ADDRESS = 0x40
+PCA_FREQUENCY = 50
+
+
+# Steering Settings
+
+STEERING_CHANNEL = 0
+
+STEERING_PWM_MIN = 1250
+STEERING_PWM_CENTER = 1500
+STEERING_PWM_MAX = 1700
+
+
+# ESC Settings
 
 ESC_CHANNEL = 1
 ESC_FREQUENCY = 50
+
+ESC_ACTIVATE = 1650
+ACTIVATION_TIME = 0.5
 
 ESC_NEUTRAL = 1600
 
@@ -97,3 +99,23 @@ ESC_FORWARD_MAX = 1400
 
 ESC_REVERSE_MIN = 1750
 ESC_REVERSE_MAX = 1800
+from pathlib import Path
+
+AUDIO_ENABLED = True
+
+MUSIC_ENABLED = True
+REVERSE_SOUND_ENABLED = True
+
+MUSIC_BUTTONS = (L1_BUTTON, R1_BUTTON)
+
+MUSIC_VOLUME = 20
+REVERSE_VOLUME = 30
+
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+ASSETS_DIR = PROJECT_DIR / "assets"
+
+MUSIC_FILE = ASSETS_DIR / "music" / "song.mp3"
+REVERSE_SOUND_FILE = ASSETS_DIR / "sounds" / "backup.mp3"
+
+AUDIO_PLAYER = "ffplay"
+AUDIO_DRIVER = "pulseaudio"

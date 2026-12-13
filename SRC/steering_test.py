@@ -1,4 +1,3 @@
-
 import pygame
 import board
 from adafruit_pca9685 import PCA9685
@@ -24,9 +23,9 @@ pca.frequency = 50
 STEERING_CHANNEL = 0
 
 # Conservative initial steering limits
-MIN_PULSE = 1300
+MIN_PULSE = 1250
 CENTER_PULSE = 1500
-MAX_PULSE = 1700
+MAX_PULSE = 3000
 
 def set_steering(pulse):
     duty = int(pulse * 65535 / 20000)
@@ -52,7 +51,10 @@ try:
 
         steering = max(-1.0, min(1.0, steering))
 
-        pulse = int(CENTER_PULSE + steering * 200)
+        if steering < 0:
+            pulse = round(CENTER_PULSE + steering * (CENTER_PULSE - MIN_PULSE))
+        else:
+            pulse = round(CENTER_PULSE + steering * (MAX_PULSE - CENTER_PULSE))
         pulse = max(MIN_PULSE, min(MAX_PULSE, pulse))
 
         set_steering(pulse)

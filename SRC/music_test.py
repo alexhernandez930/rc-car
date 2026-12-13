@@ -1,4 +1,3 @@
-
 import pygame
 import speaker
 from config import L1_BUTTON, R1_BUTTON
